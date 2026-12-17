@@ -20,21 +20,44 @@ evaluate() {
             echo "saved ${vars[${token[1]}]}"
             ;;
         *=*)
-            if [[ ${token[2]} =~ ^[0-9] ]]; then
-                value=$((${token[2]}))
+            if [[ ${token[2]} =~ ^[0-9]+$ ]]; then
+                value=$(( ${token[2]} ${token[3]} ${token[4]} ))
                 vars["${token[0]}"]="$value"
-                echo "ans ${vars[${token[0]}]}" 
-            else
+            elif [[ ${token[2]} =~ [^0-9]+$ ]]; then
                 var1=${vars[${token[2]}]}
                 var2=${vars[${token[4]}]}
                 value=$(( $var1 ${token[3]} $var2 ))
+                vars["${token[0]}"]="$value"
                 echo "saved ${token[0]} as $value"
+            else
+                echo "Not Supported."
             fi
             ;;
+        quit) exit 0 ;;
+        help) 
+            echo " Available Commands:
+    1. 'say' - print a string. --eg: say \"Hello World!\" 
+    2. 'calc' - perform arithmetic calculations --eg: calc 2*3-7    [ Do not include spaces inbetweeen numbers ]
+    3. assign variable --eg: a = 10 OR let a = 10 [ Space inbetween characters is required. ]
+    4. variable arithmetic --eg: 
+        >>> a = 10
+        >>> b = 20
+        >>> c = a + b
+        >>> say c
+        30
+
+    You can do any sort of operation, not limited to addition. ----> c = a * b  [ Space inbetween each term is required. ]
+    5. 'quit' - exit the shell.
+    6. 'help' - you're here. " ;;
+        *) echo "Invalid Input: Command not found." ;;
     esac
 }
 
 while [[ true ]]; do
     read -e -p "❯❯❯ " input
-    evaluate "$input"
+    if [[ -z "$input" ]]; then
+        continue
+    else
+        evaluate "$input"
+    fi
 done
