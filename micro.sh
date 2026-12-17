@@ -1,6 +1,14 @@
 #!/bin/bash
 declare -A vars
 
+typewrite() {
+    for (( i=0 ; i<$#1-1 ; i++ )); do
+        temp=${1:i:1}
+        echo -n "$temp"
+        sleep "$2"
+    done
+}
+
 evaluate() {
     read -ra token <<< "$1" #tokenize the sentence
     case "$1" in
@@ -59,6 +67,8 @@ evaluate() {
         *) echo "Invalid Input: Command not found." ;;
     esac
 }
+
+typewrite "hello" "0.07"
 
 while [[ true ]]; do
     read -e -p "❯❯❯ " input
