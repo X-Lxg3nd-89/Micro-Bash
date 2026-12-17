@@ -2,11 +2,12 @@
 declare -A vars
 
 typewrite() {
-    for (( i=0 ; i<$#1-1 ; i++ )); do
+    for (( i=0 ; i<${#1}-1 ; i++ )); do
         temp=${1:i:1}
         echo -n "$temp"
-        sleep "$2"
+        sleep ${2:-0.08}
     done
+    echo
 }
 
 evaluate() {
@@ -68,7 +69,8 @@ evaluate() {
     esac
 }
 
-typewrite "hello" "0.07"
+typewrite "Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.05"
+typewrite "Type 'help' for the available commands!" 
 
 while [[ true ]]; do
     read -e -p "❯❯❯ " input
