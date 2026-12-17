@@ -1,4 +1,5 @@
 #!/bin/bash
+declare -A vars
 
 evaluate() {
     case "$1" in
@@ -12,6 +13,11 @@ evaluate() {
             ans=$(( ${tokens[1]} ${tokens[2]} ${tokens[3]} ))
             echo "$ans"
             ;;
+        *=*)
+            read -ra tokens <<< "$1"
+            vars["${tokens[0]}"]="${tokens[2]}"
+            echo "${vars[${tokens[0]}]}"
+
     esac
 }
 
