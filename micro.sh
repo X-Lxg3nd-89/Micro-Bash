@@ -11,6 +11,11 @@ evaluate() {
             elif [[ -v "vars[${token[1]}]" ]]; then 
                 echo "${vars[${token[1]}]}"
             fi ;;
+        len*)
+            if [[ "${1:4:1}" == '"' && "${1:((${#1}-1)):1}" == '"' ]]; then 
+                length=$((${#token[1]}-2))
+                echo "$length" 
+                fi ;;
         calc*)
             ans=$(( ${token[1]} ${token[2]} ${token[3]} ))
             echo "$ans"
@@ -33,7 +38,8 @@ evaluate() {
                 echo "Not Supported."
             fi
             ;;
-        quit) exit 0 ;;
+        quit) exit 0 
+            ;;
         help) 
             echo " Available Commands:
     1. 'say' - print a string. --eg: say \"Hello World!\" 
@@ -47,8 +53,9 @@ evaluate() {
         30
 
     You can do any sort of operation, not limited to addition. ----> c = a * b  [ Space inbetween each term is required. ]
-    5. 'quit' - exit the shell.
-    6. 'help' - you're here. " ;;
+    5. 'len' - Find the length of a string --eg: len "Hello" 
+    6. 'quit' - exit the shell.
+    7. 'help' - you're here. " ;;
         *) echo "Invalid Input: Command not found." ;;
     esac
 }
