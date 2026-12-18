@@ -5,6 +5,7 @@ R=$'\033[0;31m'
 G=$'\033[1;32m'
 Y=$'\033[0;33m'
 B=$'\033[0;34m'
+BB=$'\033[1;34m'
 RE=$'\033[0m'
 
 typewrite() {
@@ -80,7 +81,7 @@ evaluate() {
             echo "${B} Available Commands:
     1. 'say' - print a string. --eg: say \"Hello World!\" 
     2. 'calc' - perform arithmetic calculations --eg: calc 2*3-7    [ Do not include spaces inbetweeen numbers ]
-    3. assign variable --eg: a=10 OR let a=10   [ Space inbetween characters is tolerable. ]
+    3. assign variable --eg: a=10 OR >>> let a=10   [ Space inbetween characters is tolerable. ]
     4. variable arithmetic --eg: 
         >>> a = 10
         >>> b = 20
@@ -96,14 +97,48 @@ evaluate() {
     esac
 }
 
-typewrite "${G}Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.01"
-typewrite "Type 'help' for the available commands!" "0.01"
 
-while [[ true ]]; do
-    read -e -p "${G}❯❯❯ ${RE}" input
-    if [[ -z "$input" ]]; then
-        continue
-    else
-        evaluate "$input"
+if [[ "$1" == "write" ]]; then
+    typewrite "${G}Welcome to Micro Bash ${BB}Script${G}! It is inspired by the python Script mode." "0.01"
+    typewrite "Start typing! do you need all available commands listed? (y/n): " "0.01"
+    read -n 1 -p "(y/n)" command
+    if [[ $command == "y" ]]; then
+        echo "${B}Available Commands:
+        1. say \"string\"  [prints the string]
+        2. let var = num ---> let x = 10
+        3. calc (num)(op)(num) ---> calc 2*3+4  [prints the output]
+        4. var = 2*3+4
+        5. var = var1+var2 ---> 
+        a=10
+        b=20
+        c=a*b
+        6. say var ---> say c  [prints value of c]
+        7. len "string" [print length of a string]
+        ${BB}8. END ---> Mark the end of the file. below it, enter file name [extension is .mb].${B} for eg:
+            a=10
+            say a
+            END
+            script.mb${RE}"
     fi
-done
+    echo "------------------------------------------------------------------------------------------------------------------"
+    echo
+    while [[ true ]]; do
+        read line
+        if [[ "$line" == "END" ]]; then
+            break
+        fi
+    done
+else
+    typewrite "${G}Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.01"
+    typewrite "Type ${BB}'help'${G} for the available commands!" "0.01"
+
+    while [[ true ]]; do
+        read -e -p "${G}❯❯❯ ${RE}" input
+        if [[ -z "$input" ]]; then
+            continue
+        else
+            evaluate "$input"
+        fi
+    done
+fi
+
