@@ -99,11 +99,15 @@ evaluate() {
 
 
 if [[ "$1" == "write" ]]; then
-    typewrite "${G}Welcome to Micro Bash ${BB}Script${G}! It is inspired by the python Script mode." "0.01"
+    typewrite "${G}Welcome to Micro Bash ${BB}Script${G}!" "0.01"
     typewrite "Start typing! do you need all available commands listed? (y/n): " "0.01"
     read -n 1 -p "(y/n)" command
     if [[ $command == "y" ]]; then
+        echo
+        echo "${RE}-----------------------------------------------------------------------------------------------------------------"
         echo "${B}Available Commands:
+        To start typing, press ${BB}i${B} once. Once your script is finished, press ${BB}esc${B} and type
+
         1. say \"string\"  [prints the string]
         2. let var = num ---> let x = 10
         3. calc (num)(op)(num) ---> calc 2*3+4  [prints the output]
@@ -114,21 +118,17 @@ if [[ "$1" == "write" ]]; then
         c=a*b
         6. say var ---> say c  [prints value of c]
         7. len "string" [print length of a string]
-        ${BB}8. END ---> Mark the end of the file. below it, enter file name [extension is .mb].${B} for eg:
-            a=10
-            say a
-            END
-            script.mb${RE}"
+        ${RE}"
     fi
-    echo "------------------------------------------------------------------------------------------------------------------"
     echo
-    while [[ true ]]; do
-        read line
-        if [[ "$line" == "END" ]]; then
-            break
-        fi
-    done
-else
+    echo "${RE}------------------------------------------------------------------------------------------------------------------"
+    echo
+    read -p "Create a file name: " file_name
+    file="${file_name}.mb"
+    
+    vim "$file"
+
+elif [[ -z "$1" ]]; then
     typewrite "${G}Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.01"
     typewrite "Type ${BB}'help'${G} for the available commands!" "0.01"
 
@@ -140,5 +140,10 @@ else
             evaluate "$input"
         fi
     done
+else
+    file=$1
+    while IFS= read -r line; do
+        evaluate "$line"
+    done < "$file"
 fi
 
