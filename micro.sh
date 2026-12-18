@@ -106,7 +106,8 @@ if [[ "$1" == "write" ]]; then
         echo
         echo "${RE}-----------------------------------------------------------------------------------------------------------------"
         echo "${B}Available Commands:
-        To start typing, press ${BB}i${B} once. Once your script is finished, press ${BB}esc${B} and type
+
+        ${BB}To start typing, press i once. ${B}
 
         1. say \"string\"  [prints the string]
         2. let var = num ---> let x = 10
@@ -118,7 +119,9 @@ if [[ "$1" == "write" ]]; then
         c=a*b
         6. say var ---> say c  [prints value of c]
         7. len "string" [print length of a string]
-        ${RE}"
+        
+        ${BB}To exit vim, press esc and type---> :wq 
+        You file will be saved. To run it, do---> ./micro.sh your_file_name.mb ${RE}"
     fi
     echo
     echo "${RE}------------------------------------------------------------------------------------------------------------------"
