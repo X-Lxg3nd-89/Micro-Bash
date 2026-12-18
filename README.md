@@ -37,7 +37,6 @@ A Tiny programming language built entirely using Bash and can run in two modes: 
 - To save and exit the file after coding, press esc to leave from **INSERT** mode and type `:wq` and press Enter. The file will be saved to your git folder. 
 - To Run the saved file, `./micro.sh your_file_name.mb`
 
-<<<<<<< HEAD
 
 ## How to run it
 
@@ -53,6 +52,9 @@ cd Micro-Bash
 chmod +x micro.sh
 ./micro.sh
 ```
+
+- Install **vim** for the Script Mode:
+ `sudo apt install vim`
 
 ## Note & What i learned
 

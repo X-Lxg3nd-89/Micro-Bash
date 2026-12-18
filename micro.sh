@@ -132,8 +132,10 @@ if [[ "$1" == "write" ]]; then
     vim "$file"
 
 elif [[ -z "$1" ]]; then
-    typewrite "${G}Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.01"
-    typewrite "Type ${BB}'help'${G} for the available commands!" "0.01"
+    typewrite "${G}Welcome to Micro Bash! It is inspired by the python Interactive mode." "0.04"
+    typewrite "Type ${BB}'help'${G} for the available commands!" "0.04"
+
+    echo "${R}For Hosted Demo testing, Script mode cant be tested due to not being able to install vim on the linux VM. To test out the Script mode, please head out to the Github repo and run the code given in it.${RE}"
 
     while [[ true ]]; do
         read -e -p "${G}❯❯❯ ${RE}" input
