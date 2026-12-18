@@ -17,12 +17,17 @@ typewrite() {
 }
 
 evaluate() {
-    read -ra token <<< "$1" #tokenize the sentence
+    one=${1//=/ = }
+    one=${one//+/ + }
+    one=${one//-/ - }
+    one=${one//\*/ * }
+    one=${one//\// / }
+    read -ra token <<< "$one" #tokenize the sentence
     case "$1" in
         print*)
             echo "${R} Use 'say' not 'print' ${RE}" ;;
         say*)
-            if [[ "${1:4:1}" == '"' && "${1:((${#1}-1)):1}" == '"' ]]; then 
+            if [[ "${one:4:1}" == '"' && "${one:((${#1}-1)):1}" == '"' ]]; then 
                 temp=${1#say}
                 echo "${B}${temp:2:((${#temp}-3))}"
             elif [[ -v "vars[${token[1]}]" ]]; then 
@@ -34,7 +39,7 @@ evaluate() {
             if [[ $1 == "len" ]];then
                 echo "${Y}built-in function to find length of a string. Use---> len \"string\"${RE}"
             fi
-            if [[ "${1:4:1}" == '"' && "${1:((${#1}-1)):1}" == '"' ]]; then 
+            if [[ "${one:4:1}" == '"' && "${one:((${#1}-1)):1}" == '"' ]]; then 
                 length=$((${#token[1]}-2))
                 echo "$length" 
                 fi ;;
@@ -46,9 +51,12 @@ evaluate() {
                 echo "${B}$ans"
             fi ;;
         let*)
-            vars["${token[1]}"]="${token[3]}" #assign
-            echo "${B}saved ${vars[${token[1]}]}" #read & output
-            ;;
+            if [[ $1 == "let" ]];then
+                echo "${Y}built-in function to assign a variable. Use---> let x = 5 OR you can directly assign by >>> x = 5 ${RE}"
+            else
+                vars["${token[1]}"]="${token[3]}" #assign
+                echo "${B}saved ${token[1]} as ${vars[${token[1]}]}" #read & output
+            fi ;;
         *=*)
             if [[ ${token[2]} =~ ^[0-9]+$ ]]; then
                 value=$(( ${token[2]} ${token[3]} ${token[4]} ))
@@ -58,7 +66,6 @@ evaluate() {
                 var2=${vars[${token[4]}]}
                 value=$(( $var1 ${token[3]} $var2 ))
                 vars["${token[0]}"]="$value"
-                echo "${B}saved ${token[0]} as $value"
             else
                 echo "Not Supported."
             fi
@@ -69,7 +76,7 @@ evaluate() {
             echo "${B} Available Commands:
     1. 'say' - print a string. --eg: say \"Hello World!\" 
     2. 'calc' - perform arithmetic calculations --eg: calc 2*3-7    [ Do not include spaces inbetweeen numbers ]
-    3. assign variable --eg: a = 10 OR let a = 10 [ Space inbetween characters is required. ]
+    3. assign variable --eg: a=10 OR let a=10   [ Space inbetween characters is tolerable. ]
     4. variable arithmetic --eg: 
         >>> a = 10
         >>> b = 20
@@ -77,7 +84,7 @@ evaluate() {
         >>> say c
         30
 
-    You can do any sort of operation, not limited to addition. ----> c = a * b  [ Space inbetween each term is required. ]
+    You can do any sort of operation, not limited to addition. ----> c=a*b  [ Space inbetween each term is also fine. ]
     5. 'len' - Find the length of a string --eg: len "Hello" 
     6. 'quit' - exit the shell.
     7. 'help' - you're here. ${RE}" ;;
