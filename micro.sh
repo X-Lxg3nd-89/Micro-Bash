@@ -23,6 +23,7 @@ evaluate() {
     one=${one//\*/ * }
     one=${one//\// / }
     read -ra token <<< "$one" #tokenize the sentence
+    if [[ "$1" == "#"* ]]; then return; fi
     case "$1" in
         print*)
             echo "${R} Use 'say' not 'print' ${RE}" ;;
@@ -71,9 +72,11 @@ evaluate() {
                 echo "Not Supported."
             fi
             ;;
-        quit) exit 0 
+        quit*) exit 0 
             ;;
-        help) 
+        clear*)
+            clear ;;
+        help*) 
             echo "${B} Available Commands:
     1. 'say' - print a string. --eg: say \"Hello World!\" 
     2. 'calc' - perform arithmetic calculations --eg: calc 2*3-7    [ Do not include spaces inbetweeen numbers ]
