@@ -27,19 +27,19 @@ evaluate() {
         print*)
             echo "${R} Use 'say' not 'print' ${RE}" ;;
         say*)
-            if [[ "${one:4:1}" == '"' && "${one:((${#1}-1)):1}" == '"' ]]; then 
+            if [[ "${one:4:1}" == '"' && "${one:((${#one}-1)):1}" == '"' ]]; then 
                 temp=${1#say}
                 echo "${B}${temp:2:((${#temp}-3))}"
             elif [[ -v "vars[${token[1]}]" ]]; then 
                 echo "${B}${vars[${token[1]}]}"
             else
-                echo "${Y}built-in print function. Use---> say \"string\"${RE}"
+                echo "${Y}built-in print function. Use---> say \"string\" or variable, if defined.${RE}"
             fi ;;
         len*)
             if [[ $1 == "len" ]];then
                 echo "${Y}built-in function to find length of a string. Use---> len \"string\"${RE}"
             fi
-            if [[ "${one:4:1}" == '"' && "${one:((${#1}-1)):1}" == '"' ]]; then 
+            if [[ "${one:4:1}" == '"' && "${one:((${#one}-1)):1}" == '"' ]]; then 
                 length=$((${#token[1]}-2))
                 echo "$length" 
                 fi ;;
@@ -47,7 +47,8 @@ evaluate() {
             if [[ $1 == "calc" ]];then
                 echo "${Y}built-in arithmetic function. Use: calc (int)(op)(int) --eg: calc 2*3 OR calc 3*56+912-729 ${RE}"
             else
-                ans=$(( ${token[1]} ${token[2]} ${token[3]} ))
+                num=${1:5:${#1}}
+                ans=$((num))
                 echo "${B}$ans"
             fi ;;
         let*)
