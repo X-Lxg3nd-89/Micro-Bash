@@ -1,6 +1,6 @@
 #!/bin/bash
 declare -A vars
-
+#ANSI colours
 R=$'\033[0;31m'
 G=$'\033[1;32m'
 Y=$'\033[0;33m'
@@ -23,7 +23,7 @@ evaluate() {
     one=${one//-/ - }
     one=${one//\*/ * }
     one=${one//\// / }
-    read -ra token <<< "$one" #tokenize the sentence
+    read -ra token <<< "$one"
     if [[ "$1" == "#"* ]]; then return; fi
     case "$1" in
         print*)
